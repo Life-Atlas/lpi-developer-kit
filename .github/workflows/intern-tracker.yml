@@ -1,0 +1,250 @@
+name: Weekly Intern Activity Tracker
+
+on:
+  schedule:
+    - cron: '30 8 * * 5'  # Friday 08:30 UTC = 14:00 IST (before demo)
+  workflow_dispatch:
+    inputs:
+      days_back:
+        description: 'Days of activity to scan'
+        default: '7'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: intern-tracker
+  cancel-in-progress: true
+
+jobs:
+  track-activity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Scan all stream repos for intern activity
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 << 'PYEOF'
+          import json, os, subprocess, sys
+          from datetime import datetime, timedelta
+
+          DAYS_BACK = int("${{ inputs.days_back || '7' }}")
+          SINCE = (datetime.utcnow() - timedelta(days=DAYS_BACK)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+          # Load stream assignments
+          with open("docs/intern-data/stream-assignments.json") as f:
+              config = json.load(f)
+
+          # Build github username → intern info mapping
+          gh_to_intern = {}
+          for stream_id, stream in config["streams"].items():
+              for intern in stream["interns"]:
+                  gh = intern.get("github")
+                  if gh:
+                      # Normalize: contributor filenames may use different formats
+                      gh_to_intern[gh.lower()] = {
+                          "name": intern["name"],
+                          "stream": stream_id,
+                          "stream_name": stream["name"],
+                          "role": intern.get("role", ""),
+                          "score": intern.get("score", 0)
+                      }
+
+          def gh_api(endpoint):
+              """Call GitHub API via gh CLI"""
+              try:
+                  result = subprocess.run(
+                      ["gh", "api", endpoint, "--paginate"],
+                      capture_output=True, text=True, timeout=30
+                  )
+                  if result.returncode == 0:
+                      return json.loads(result.stdout) if result.stdout.strip() else []
+              except Exception as e:
+                  print(f"API error for {endpoint}: {e}", file=sys.stderr)
+              return []
+
+          # Track activity per intern
+          activity = {}
+
+          # Repos to scan
+          repos = []
+          for stream_id, stream in config["streams"].items():
+              owner = stream.get("repo_owner")
+              name = stream.get("repo_name")
+              if owner and name:
+                  repos.append({
+                      "owner": owner,
+                      "name": name,
+                      "stream": stream_id,
+                      "branch": stream.get("branch", "main")
+                  })
+              backend = stream.get("backend_repo")
+              if owner and backend:
+                  repos.append({
+                      "owner": owner,
+                      "name": backend,
+                      "stream": stream_id,
+                      "branch": "main"
+                  })
+
+          for repo in repos:
+              slug = f"{repo['owner']}/{repo['name']}"
+              print(f"Scanning {slug}...")
+
+              # 1. Merged PRs
+              prs = gh_api(f"repos/{slug}/pulls?state=closed&sort=updated&direction=desc&per_page=50")
+              if isinstance(prs, list):
+                  for pr in prs:
+                      if not pr.get("merged_at"):
+                          continue
+                      if pr["merged_at"] < SINCE:
+                          continue
+                      author = (pr.get("user", {}).get("login") or "").lower()
+                      if author not in gh_to_intern:
+                          continue
+                      key = author
+                      if key not in activity:
+                          activity[key] = {"prs_merged": 0, "lines_added": 0, "lines_removed": 0, "reviews_given": 0, "commits": 0, "repos": set()}
+                      activity[key]["prs_merged"] += 1
+                      activity[key]["repos"].add(repo["name"])
+
+                      # Get PR stats
+                      pr_detail = gh_api(f"repos/{slug}/pulls/{pr['number']}")
+                      if isinstance(pr_detail, dict):
+                          activity[key]["lines_added"] += pr_detail.get("additions", 0)
+                          activity[key]["lines_removed"] += pr_detail.get("deletions", 0)
+
+              # 2. PR reviews given
+              prs_all = gh_api(f"repos/{slug}/pulls?state=all&sort=updated&direction=desc&per_page=50")
+              if isinstance(prs_all, list):
+                  for pr in prs_all:
+                      reviews = gh_api(f"repos/{slug}/pulls/{pr['number']}/reviews")
+                      if isinstance(reviews, list):
+                          for review in reviews:
+                              reviewer = (review.get("user", {}).get("login") or "").lower()
+                              if reviewer in gh_to_intern and review.get("submitted_at", "") >= SINCE:
+                                  if reviewer not in activity:
+                                      activity[reviewer] = {"prs_merged": 0, "lines_added": 0, "lines_removed": 0, "reviews_given": 0, "commits": 0, "repos": set()}
+                                  activity[reviewer]["reviews_given"] += 1
+
+          # Load previous week scores for streak tracking
+          prev_scores = {}
+          try:
+              with open("docs/intern-program-scores.json") as f:
+                  prev_data = json.load(f)
+                  prev_scores = prev_data.get("scores", {})
+          except:
+              pass
+
+          # Build this week's scores
+          week_num = max([s.get("week", 0) for s in prev_scores.values()] + [0]) + 1
+          today = datetime.utcnow().strftime("%Y-%m-%d")
+
+          scores = {}
+          for stream_id, stream in config["streams"].items():
+              for intern in stream["interns"]:
+                  gh = (intern.get("github") or "").lower()
+                  if not gh:
+                      continue
+
+                  act = activity.get(gh, {})
+                  prev = prev_scores.get(gh, {})
+                  prev_streak = prev.get("streak", 0)
+
+                  has_activity = act.get("prs_merged", 0) > 0 or act.get("reviews_given", 0) > 0
+                  streak = (prev_streak + 1) if has_activity else 0
+
+                  scores[gh] = {
+                      "name": intern["name"],
+                      "stream": stream_id,
+                      "stream_name": stream["name"],
+                      "role": intern.get("role", ""),
+                      "screening_score": intern.get("score", 0),
+                      "week": week_num,
+                      "prs_merged": act.get("prs_merged", 0),
+                      "lines_added": act.get("lines_added", 0),
+                      "lines_removed": act.get("lines_removed", 0),
+                      "reviews_given": act.get("reviews_given", 0),
+                      "streak": streak,
+                      "repos": list(act.get("repos", set())),
+                      "active": has_activity
+                  }
+
+          # Summary stats
+          total = len(scores)
+          active = sum(1 for s in scores.values() if s["active"])
+          dark = [s["name"] for s in scores.values() if not s["active"]]
+
+          summary = {
+              "week": week_num,
+              "date": today,
+              "since": SINCE[:10],
+              "total_tracked": total,
+              "active_this_week": active,
+              "dark_this_week": dark,
+              "top_contributors": sorted(
+                  [s for s in scores.values() if s["active"]],
+                  key=lambda x: (x["prs_merged"] * 10 + x["reviews_given"] * 5 + x["lines_added"] // 100),
+                  reverse=True
+              )[:10],
+              "per_stream": {}
+          }
+
+          for sid in ["A", "B", "C"]:
+              stream_scores = [s for s in scores.values() if s["stream"] == sid]
+              summary["per_stream"][sid] = {
+                  "name": config["streams"][sid]["name"],
+                  "total": len(stream_scores),
+                  "active": sum(1 for s in stream_scores if s["active"]),
+                  "dark": [s["name"] for s in stream_scores if not s["active"]]
+              }
+
+          output = {
+              "program": "WINNIIO Intern Program May-June 2026",
+              "generated": today,
+              "week": week_num,
+              "summary": summary,
+              "scores": scores
+          }
+
+          with open("docs/intern-program-scores.json", "w") as f:
+              json.dump(output, f, indent=2)
+
+          # Print summary for workflow log
+          print(f"\n=== Week {week_num} Summary ({today}) ===")
+          print(f"Active: {active}/{total}")
+          for sid, sdata in summary["per_stream"].items():
+              print(f"  Stream {sid} ({sdata['name']}): {sdata['active']}/{sdata['total']} active")
+              if sdata["dark"]:
+                  print(f"    Dark: {', '.join(sdata['dark'])}")
+          if summary["top_contributors"]:
+              print(f"\nTop 5:")
+              for i, c in enumerate(summary["top_contributors"][:5], 1):
+                  print(f"  {i}. {c['name']} — {c['prs_merged']} PRs, {c['reviews_given']} reviews, +{c['lines_added']}/-{c['lines_removed']} lines")
+
+          PYEOF
+
+      - name: Commit scores
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/intern-program-scores.json
+          git diff --cached --quiet || git commit -m "intern-tracker: week activity update [automated]"
+          git pull --rebase origin master
+          git push
+
+      - name: Deploy leaderboard
+        uses: actions/configure-pages@v4
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - name: Deploy to Pages
+        uses: actions/deploy-pages@v4

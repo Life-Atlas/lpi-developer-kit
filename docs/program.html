@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WINNIIO Intern Program — Live Tracker</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Inter',sans-serif;background:#0a0e17;color:#e2e8f0;min-height:100vh}
+        body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 20% 50%,rgba(99,179,237,0.03) 0%,transparent 50%),radial-gradient(circle at 80% 20%,rgba(183,148,244,0.03) 0%,transparent 50%);pointer-events:none}
+
+        .hero{position:relative;z-index:1;background:linear-gradient(135deg,#0a0e17,#131a2e,#0a0e17);border-bottom:1px solid rgba(99,179,237,0.15);padding:2rem 2rem 1.5rem;text-align:center}
+        .hero h1{font-size:1.8rem;font-weight:700;background:linear-gradient(135deg,#63b3ed,#b794f4,#63b3ed);background-size:200% 200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 3s ease infinite}
+        @keyframes shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+        .hero .sub{color:#718096;font-size:0.85rem;margin-top:0.3rem}
+        .live-badge{display:inline-block;background:rgba(72,187,120,0.15);color:#68d391;border:1px solid rgba(72,187,120,0.3);border-radius:4px;padding:0.1rem 0.5rem;font-size:0.65rem;font-weight:600;text-transform:uppercase;margin-left:0.5rem;animation:pulse 2s ease infinite}
+        @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.6}}
+
+        .nav{display:flex;justify-content:center;gap:1rem;margin:0.8rem 0 0}
+        .nav a{color:#718096;font-size:0.8rem;text-decoration:none;padding:0.3rem 0.8rem;border-radius:4px;transition:all 0.2s}
+        .nav a:hover,.nav a.active{color:#63b3ed;background:rgba(99,179,237,0.08)}
+
+        .stats-row{position:relative;z-index:1;display:flex;justify-content:center;gap:0.8rem;flex-wrap:wrap;margin:1.5rem auto;max-width:1000px}
+        .stat{background:rgba(26,32,53,0.8);border:1px solid rgba(99,179,237,0.12);border-radius:10px;padding:0.8rem 1.3rem;min-width:100px;text-align:center;transition:all 0.3s;cursor:pointer}
+        .stat:hover{border-color:rgba(99,179,237,0.3);transform:translateY(-1px)}
+        .stat b{display:block;font-size:1.8rem;font-family:'JetBrains Mono',monospace;background:linear-gradient(135deg,#63b3ed,#b794f4);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .stat small{color:#718096;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.05em}
+        .stat.stream-a{border-color:rgba(72,187,120,0.3)}
+        .stat.stream-b{border-color:rgba(99,179,237,0.3)}
+        .stat.stream-c{border-color:rgba(246,173,85,0.3)}
+
+        .container{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:1.5rem}
+        .stream-section{margin-bottom:2rem}
+        .stream-header{display:flex;align-items:center;gap:0.8rem;margin-bottom:0.8rem}
+        .stream-dot{width:12px;height:12px;border-radius:50%}
+        .sd-a{background:#68d391;box-shadow:0 0 6px rgba(72,187,120,0.4)}
+        .sd-b{background:#63b3ed;box-shadow:0 0 6px rgba(99,179,237,0.4)}
+        .sd-c{background:#f6ad55;box-shadow:0 0 6px rgba(246,173,85,0.4)}
+        .stream-header h2{font-size:1.1rem;font-weight:600}
+        .stream-header .meta{color:#718096;font-size:0.75rem}
+
+        .table-wrap{background:rgba(26,32,53,0.6);border:1px solid rgba(99,179,237,0.1);border-radius:10px;overflow:hidden}
+        table{width:100%;border-collapse:collapse}
+        th{background:rgba(26,32,53,0.95);padding:0.6rem 0.8rem;text-align:left;color:#718096;font-size:0.68rem;text-transform:uppercase;letter-spacing:0.06em;font-weight:600}
+        td{padding:0.5rem 0.8rem;border-top:1px solid rgba(45,55,72,0.3);font-size:0.82rem}
+        tr{transition:background 0.15s}
+        tr:hover{background:rgba(99,179,237,0.05)}
+        .lead-badge{display:inline-block;background:rgba(246,173,85,0.15);color:#f6ad55;border:1px solid rgba(246,173,85,0.3);border-radius:3px;padding:0.05rem 0.4rem;font-size:0.6rem;font-weight:600;margin-left:0.4rem}
+        .streak{font-family:'JetBrains Mono',monospace;font-size:0.75rem}
+        .streak-fire{color:#f6ad55}
+        .dark{color:#fc8181;font-size:0.7rem}
+        .active-dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:0.4rem}
+        .dot-active{background:#68d391}
+        .dot-dark{background:#fc8181}
+
+        .footer{position:relative;z-index:1;text-align:center;padding:1.5rem;color:#4a5568;font-size:0.75rem}
+        a{color:#63b3ed;text-decoration:none}
+        a:hover{text-decoration:underline}
+        .empty{text-align:center;padding:2rem;color:#4a5568;font-size:0.85rem}
+        .week-badge{display:inline-block;background:rgba(183,148,244,0.12);color:#b794f4;border:1px solid rgba(183,148,244,0.3);border-radius:4px;padding:0.15rem 0.6rem;font-size:0.7rem;font-weight:600;font-family:'JetBrains Mono',monospace}
+    </style>
+</head>
+<body>
+<div class="hero">
+    <h1>WINNIIO Intern Program</h1>
+    <p class="sub">May — June 2026 &nbsp;|&nbsp; 3 Streams &nbsp;|&nbsp; Live Activity Tracker <span class="live-badge" id="badge">loading...</span></p>
+    <div class="nav">
+        <a href="index.html">Screening Leaderboard</a>
+        <a href="program.html" class="active">Program Tracker</a>
+    </div>
+</div>
+
+<div class="stats-row">
+    <div class="stat"><b id="s-week">0</b><small>Week</small></div>
+    <div class="stat"><b id="s-active">-</b><small>Active</small></div>
+    <div class="stat"><b id="s-prs">-</b><small>PRs This Week</small></div>
+    <div class="stat"><b id="s-dark">-</b><small>Dark</small></div>
+</div>
+
+<div class="stats-row" style="margin-top:0">
+    <div class="stat stream-a" onclick="scrollToStream('A')"><b id="s-a">-</b><small>Stream A — Boardy</small></div>
+    <div class="stat stream-b" onclick="scrollToStream('B')"><b id="s-b">-</b><small>Stream B — DataPro+</small></div>
+    <div class="stat stream-c" onclick="scrollToStream('C')"><b id="s-c">-</b><small>Stream C — EquestRai</small></div>
+</div>
+
+<div class="container" id="streams"></div>
+
+<div class="footer">
+    WINNIIO AB — Built with <a href="https://github.com/Life-Atlas/lpi-developer-kit">LPI Developer Kit</a>
+    &nbsp;|&nbsp; Updates every Friday before demo
+    &nbsp;|&nbsp; <span id="last-updated"></span>
+</div>
+
+<script>
+const STREAM_COLORS = { A: '#68d391', B: '#63b3ed', C: '#f6ad55' };
+const STREAM_DOTS = { A: 'sd-a', B: 'sd-b', C: 'sd-c' };
+
+async function load() {
+    try {
+        const res = await fetch('intern-program-scores.json?' + Date.now());
+        const data = await res.json();
+        render(data);
+    } catch (e) {
+        document.getElementById('streams').innerHTML = '<div class="empty">No data yet — tracker runs every Friday at 2:00 PM IST</div>';
+        document.getElementById('badge').textContent = 'WAITING';
+        document.getElementById('badge').style.color = '#f6ad55';
+    }
+}
+
+function render(data) {
+    const { summary, scores } = data;
+    const badge = document.getElementById('badge');
+
+    if (summary.week === 0) {
+        badge.textContent = 'STARTS MAY 4';
+        badge.style.color = '#f6ad55';
+    } else {
+        badge.textContent = 'WEEK ' + summary.week;
+    }
+
+    document.getElementById('s-week').textContent = summary.week;
+    document.getElementById('s-active').textContent = summary.active_this_week;
+    document.getElementById('s-dark').textContent = summary.dark_this_week.length;
+    document.getElementById('last-updated').textContent = 'Last updated: ' + summary.date;
+
+    const allScores = Object.values(scores);
+    document.getElementById('s-prs').textContent = allScores.reduce((s, v) => s + (v.prs_merged || 0), 0);
+
+    ['A', 'B', 'C'].forEach(sid => {
+        const ps = summary.per_stream[sid];
+        document.getElementById('s-' + sid.toLowerCase()).textContent = ps ? ps.active + '/' + ps.total : '-';
+    });
+
+    const container = document.getElementById('streams');
+    container.innerHTML = '';
+
+    ['A', 'B', 'C'].forEach(sid => {
+        const ps = summary.per_stream[sid];
+        if (!ps) return;
+
+        const streamScores = allScores
+            .filter(s => s.stream === sid)
+            .sort((a, b) => {
+                if (a.role === 'lead') return -1;
+                if (b.role === 'lead') return 1;
+                return (b.prs_merged * 10 + b.reviews_given * 5) - (a.prs_merged * 10 + a.reviews_given * 5);
+            });
+
+        const section = document.createElement('div');
+        section.className = 'stream-section';
+        section.id = 'stream-' + sid;
+
+        section.innerHTML = `
+            <div class="stream-header">
+                <span class="stream-dot ${STREAM_DOTS[sid]}"></span>
+                <h2>Stream ${sid} — ${ps.name}</h2>
+                <span class="meta">${ps.active}/${ps.total} active</span>
+                ${ps.dark.length ? '<span class="dark">' + ps.dark.length + ' dark</span>' : ''}
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr>
+                        <th>Name</th>
+                        <th>Role</th>
+                        <th>PRs</th>
+                        <th>Lines +/-</th>
+                        <th>Reviews</th>
+                        <th>Streak</th>
+                        <th>Status</th>
+                    </tr></thead>
+                    <tbody>
+                        ${streamScores.length === 0 ? '<tr><td colspan="7" class="empty">No data yet</td></tr>' : ''}
+                        ${streamScores.map(s => `
+                            <tr>
+                                <td>
+                                    ${s.name}
+                                    ${s.role === 'lead' ? '<span class="lead-badge">LEAD</span>' : ''}
+                                </td>
+                                <td style="color:#718096;font-size:0.75rem">${s.role || '-'}</td>
+                                <td style="font-family:'JetBrains Mono',monospace">${s.prs_merged || 0}</td>
+                                <td style="font-family:'JetBrains Mono',monospace;font-size:0.75rem">
+                                    <span style="color:#68d391">+${s.lines_added || 0}</span>
+                                    <span style="color:#fc8181">-${s.lines_removed || 0}</span>
+                                </td>
+                                <td style="font-family:'JetBrains Mono',monospace">${s.reviews_given || 0}</td>
+                                <td>
+                                    ${s.streak > 0 ? '<span class="streak streak-fire">' + '🔥'.repeat(Math.min(s.streak, 5)) + ' ' + s.streak + 'w</span>' : '<span class="streak" style="color:#4a5568">—</span>'}
+                                </td>
+                                <td>
+                                    <span class="active-dot ${s.active ? 'dot-active' : 'dot-dark'}"></span>
+                                    ${s.active ? 'active' : '<span class="dark">dark</span>'}
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            </div>
+        `;
+        container.appendChild(section);
+    });
+}
+
+function scrollToStream(sid) {
+    const el = document.getElementById('stream-' + sid);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "program": "WINNIIO Intern Program May-June 2026",
+  "generated": "2026-05-04",
+  "week": 0,
+  "summary": {
+    "week": 0,
+    "date": "2026-05-04",
+    "total_tracked": 0,
+    "active_this_week": 0,
+    "dark_this_week": [],
+    "top_contributors": [],
+    "per_stream": {
+      "A": { "name": "Boardy Clone", "total": 10, "active": 0, "dark": [] },
+      "B": { "name": "DataPro+ DealFlow", "total": 16, "active": 0, "dark": [] },
+      "C": { "name": "EquestRai Cleanup", "total": 12, "active": 0, "dark": [] }
+    }
+  },
+  "scores": {}
+}
