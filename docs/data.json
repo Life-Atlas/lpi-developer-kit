@@ -23,36 +23,7 @@
         "design systems and clean interfaces"
       ],
       "track": "C: Design & UX",
-      "level": 4,
-      "score": 13,
-      "score_max": 13,
-      "score_pct": 100
-    },
-    {
-      "name": "Daksh Garg",
-      "github": "thedgarg31",
-      "skills": [
-        "python",
-        "machine learning",
-        "data science",
-        "react",
-        "node.js",
-        "mongodb",
-        "c++",
-        "java",
-        "unity",
-        "ar/vr"
-      ],
-      "interests": [
-        "AI agents",
-        "NLP",
-        "AR/VR",
-        "mental health tech",
-        "smart systems",
-        "full stack development"
-      ],
-      "track": "A: Agent Builders / B: Content & Research / C: Design & UX / D: 3D & Visualization / E: QA & Security",
-      "level": 4,
+      "level": 6,
       "score": 13,
       "score_max": 13,
       "score_pct": 100
@@ -77,124 +48,10 @@
         "State of Space Models-MAMBA"
       ],
       "track": "A: Agent Builders",
-      "level": 4,
+      "level": 6,
       "score": 13,
       "score_max": 13,
       "score_pct": 100
-    },
-    {
-      "name": "Sanskriti",
-      "github": "smiling-sanskriti",
-      "skills": [
-        "python",
-        "ML",
-        "SQL",
-        "GitHub",
-        "Streamlit",
-        "Flask",
-        "Numpy",
-        "Pandas"
-      ],
-      "interests": [
-        "AI agents",
-        "NLP",
-        "Data Science ",
-        "data analystics",
-        "problem solving",
-        "case studies",
-        "course modules",
-        "competitive analysis",
-        "grant writing"
-      ],
-      "track": "Content & Research",
-      "level": 4,
-      "score": 13,
-      "score_max": 13,
-      "score_pct": 100
-    },
-    {
-      "name": "Harshit Kumar",
-      "github": "hrk0503",
-      "skills": [
-        "python",
-        "javascript",
-        "git",
-        "data-structures",
-        "algorithms",
-        "web-development"
-      ],
-      "interests": [
-        "coding",
-        "stock-market",
-        "AI-agents",
-        "fintech"
-      ],
-      "track": "A: Agent Builders",
-      "level": 4,
-      "score": 12,
-      "score_max": 13,
-      "score_pct": 92
-    },
-    {
-      "name": "Sania Gurung",
-      "github": "SANIAGRG",
-      "skills": [
-        "machine-learning",
-        "opencv",
-        "pytorch",
-        "sql",
-        "data-preprocessing",
-        "tensorflow",
-        "neural-networks",
-        "java",
-        "deep-learning",
-        "scikit-learn",
-        "computer-vision",
-        "pandas",
-        "ollama",
-        "python",
-        "nlp",
-        "numpy",
-        "llm",
-        "object-detection",
-        "keras",
-        "data-science"
-      ],
-      "interests": [
-        "agents",
-        "NLP",
-        "AI-pipelines",
-        "LLMs"
-      ],
-      "track": "A: Agent Builders",
-      "level": 4,
-      "score": 12,
-      "score_max": 13,
-      "score_pct": 92
-    },
-    {
-      "name": "Shourya Solanki",
-      "github": "Shourya3113",
-      "skills": [
-        "python",
-        "flask",
-        "nlp",
-        "computer vision",
-        "api-integration",
-        "machine learning"
-      ],
-      "interests": [
-        "ai agents",
-        "digital twins",
-        "health intelligence",
-        "quantum ai",
-        "human optimization"
-      ],
-      "track": "A: Agent Builders",
-      "level": 4,
-      "score": 12,
-      "score_max": 13,
-      "score_pct": 92
     },
     {
       "name": "Shubham Kumar",
@@ -234,90 +91,10 @@
         "ai-security"
       ],
       "track": "A: Agent Builders",
-      "level": 4,
-      "score": 12,
+      "level": 6,
+      "score": 13,
       "score_max": 13,
-      "score_pct": 92
-    },
-    {
-      "name": "Abhinav Chaudhary",
-      "github": "https://github.com/abhichaudhary256-sudo",
-      "skills": [
-        "Python",
-        "git",
-        "rest apis",
-        "machine Learning",
-        "nlp"
-      ],
-      "interests": [
-        "ai agents",
-        "backend systems",
-        "api design",
-        "machine learning",
-        "blockchain"
-      ],
-      "track": "A: Agent Builders",
-      "level": 4,
-      "score": 11,
-      "score_max": 13,
-      "score_pct": 85
-    },
-    {
-      "name": "Varshit Pratap Singh Bhadauria",
-      "github": "temporalzone",
-      "skills": [
-        "python",
-        "java",
-        "javascript",
-        "react",
-        "django",
-        "flask",
-        "rest-apis",
-        "sqlite",
-        "mysql",
-        "git",
-        "dsa",
-        "jwt-auth"
-      ],
-      "interests": [
-        "agents",
-        "AI",
-        "api-integration",
-        "backend",
-        "automation"
-      ],
-      "track": "A: Agent Builders",
-      "level": 4,
-      "score": 10,
-      "score_max": 13,
-      "score_pct": 77
-    },
-    {
-      "name": "Aditi Mehta",
-      "github": "Dynamic-ctrl",
-      "skills": [
-        "python",
-        "pytorch",
-        "flask",
-        "postgresql",
-        "react",
-        "Java",
-        "Git"
-      ],
-      "interests": [
-        "ai-agents",
-        "machine learning",
-        "deep learning",
-        "backend-development",
-        "full-stack development",
-        "tech-for-social-impact",
-        "ai-safety"
-      ],
-      "track": "A: Agent Builders",
-      "level": 3,
-      "score": 12,
-      "score_max": 13,
-      "score_pct": 92
+      "score_pct": 100
     },
     {
       "name": "Aryan",
@@ -345,7 +122,30 @@
         "security"
       ],
       "track": "A: Agent Builders",
-      "level": 3,
+      "level": 6,
+      "score": 12,
+      "score_max": 13,
+      "score_pct": 92
+    },
+    {
+      "name": "Harshit Kumar",
+      "github": "hrk0503",
+      "skills": [
+        "python",
+        "javascript",
+        "git",
+        "data-structures",
+        "algorithms",
+        "web-development"
+      ],
+      "interests": [
+        "coding",
+        "stock-market",
+        "AI-agents",
+        "fintech"
+      ],
+      "track": "A: Agent Builders",
+      "level": 6,
       "score": 12,
       "score_max": 13,
       "score_pct": 92
@@ -380,7 +180,31 @@
         "security"
       ],
       "track": "A: Agent Builders",
-      "level": 3,
+      "level": 6,
+      "score": 12,
+      "score_max": 13,
+      "score_pct": 92
+    },
+    {
+      "name": "Shourya Solanki",
+      "github": "Shourya3113",
+      "skills": [
+        "python",
+        "flask",
+        "nlp",
+        "computer vision",
+        "api-integration",
+        "machine learning"
+      ],
+      "interests": [
+        "ai agents",
+        "digital twins",
+        "health intelligence",
+        "quantum ai",
+        "human optimization"
+      ],
+      "track": "A: Agent Builders",
+      "level": 6,
       "score": 12,
       "score_max": 13,
       "score_pct": 92
@@ -405,7 +229,7 @@
         "Data Pipelining"
       ],
       "track": "A: Agent Builders",
-      "level": 3,
+      "level": 6,
       "score": 12,
       "score_max": 13,
       "score_pct": 92
@@ -436,10 +260,462 @@
         "productivity optimization"
       ],
       "track": "A: Agent Builders",
-      "level": 3,
+      "level": 6,
       "score": 11,
       "score_max": 13,
       "score_pct": 85
+    },
+    {
+      "name": "Devika Hooda",
+      "github": "devikahooda775",
+      "skills": [
+        "html",
+        "css",
+        "javascript",
+        "react",
+        "nodejs",
+        "express",
+        "python",
+        "flask",
+        "mongodb",
+        "rest apis",
+        "api integration",
+        "ai-based recommendation systems",
+        "basic nlp",
+        "sentiment analysis"
+      ],
+      "interests": [
+        "AI agents",
+        "web development",
+        "health tech"
+      ],
+      "track": "",
+      "level": 6,
+      "score": 10,
+      "score_max": 13,
+      "score_pct": 77
+    },
+    {
+      "name": "Naman Anand",
+      "github": "Naman-Playz",
+      "skills": [
+        "Python",
+        "Flask",
+        "Cybersecurity",
+        "Network Scanning",
+        "C++"
+      ],
+      "interests": [
+        "Intrusion Detection Systems",
+        "AI/ML",
+        "Digital Twins",
+        "Ethical Hacking"
+      ],
+      "track": "",
+      "level": 6,
+      "score": 10,
+      "score_max": 13,
+      "score_pct": 77
+    },
+    {
+      "name": "Varshit Pratap Singh Bhadauria",
+      "github": "temporalzone",
+      "skills": [
+        "python",
+        "java",
+        "javascript",
+        "react",
+        "django",
+        "flask",
+        "rest-apis",
+        "sqlite",
+        "mysql",
+        "git",
+        "dsa",
+        "jwt-auth"
+      ],
+      "interests": [
+        "agents",
+        "AI",
+        "api-integration",
+        "backend",
+        "automation"
+      ],
+      "track": "A: Agent Builders",
+      "level": 6,
+      "score": 10,
+      "score_max": 13,
+      "score_pct": 77
+    },
+    {
+      "name": "Sania Gurung",
+      "github": "SANIAGRG",
+      "skills": [
+        "machine-learning",
+        "opencv",
+        "pytorch",
+        "sql",
+        "data-preprocessing",
+        "tensorflow",
+        "neural-networks",
+        "java",
+        "deep-learning",
+        "scikit-learn",
+        "computer-vision",
+        "pandas",
+        "ollama",
+        "python",
+        "nlp",
+        "numpy",
+        "llm",
+        "object-detection",
+        "keras",
+        "data-science"
+      ],
+      "interests": [
+        "agents",
+        "NLP",
+        "AI-pipelines",
+        "LLMs"
+      ],
+      "track": "A: Agent Builders",
+      "level": 5,
+      "score": 12,
+      "score_max": 13,
+      "score_pct": 92
+    },
+    {
+      "name": "Abhinav Chaudhary",
+      "github": "https://github.com/abhichaudhary256-sudo",
+      "skills": [
+        "Python",
+        "git",
+        "rest apis",
+        "machine Learning",
+        "nlp"
+      ],
+      "interests": [
+        "ai agents",
+        "backend systems",
+        "api design",
+        "machine learning",
+        "blockchain"
+      ],
+      "track": "A: Agent Builders",
+      "level": 5,
+      "score": 11,
+      "score_max": 13,
+      "score_pct": 85
+    },
+    {
+      "name": "Kailash Narayana Prasad",
+      "github": "KailashNp",
+      "skills": [
+        "Python",
+        "Java",
+        "SQL",
+        "Cybersecurity (Network Security, Web Security, OWASP Top 10, Vulnerability Assessment, Penetration Testing basics)",
+        "Cryptography (Encryption/Decryption, Hashing, Digital Signatures, Public Key Infrastructure)",
+        "Blockchain (Decentralization, Consensus Mechanisms, Smart Contracts basics)",
+        "Secure Data Storage",
+        "HTML/CSS",
+        "C++",
+        "Android Development (Kotlin, Jetpack Compose)",
+        "Git & GitHub",
+        "Problem Solving",
+        "Analytical Thinking",
+        "Technical Troubleshooting",
+        "Team Collaboration"
+      ],
+      "interests": [
+        "AI Agents & Autonomous Systems",
+        "Agent Security & Adversarial Attacks",
+        "Cybersecurity & Ethical Hacking",
+        "Network & Web Security",
+        "Cryptography & Secure Communication",
+        "Blockchain & Decentralized Systems",
+        "Natural Language Processing (NLP)",
+        "Intelligent Systems & Automation"
+      ],
+      "track": "E: QA & Security",
+      "level": 5,
+      "score": 11,
+      "score_max": 13,
+      "score_pct": 85
+    },
+    {
+      "name": "Kailash Narayana Prasad",
+      "github": "KailashNp",
+      "skills": [
+        "C++",
+        "Python",
+        "Java",
+        "SQL",
+        "Cybersecurity (Network Security, Web Security, OWASP Top 10, Vulnerability Assessment, Penetration Testing basics)",
+        "Cryptography (Encryption/Decryption, Hashing, Digital Signatures, Public Key Infrastructure)",
+        "Blockchain (Decentralization, Consensus Mechanisms, Smart Contracts basics)",
+        "Secure Data Storage",
+        "HTML/CSS",
+        "Android Development (Kotlin, Jetpack Compose)",
+        "Git & GitHub",
+        "Problem Solving",
+        "Analytical Thinking",
+        "Technical Troubleshooting",
+        "Team Collaboration"
+      ],
+      "interests": [
+        "AI Agents & Autonomous Systems",
+        "Agent Security & Adversarial Attacks",
+        "Cybersecurity & Ethical Hacking",
+        "Network & Web Security",
+        "Cryptography & Secure Communication",
+        "Blockchain & Decentralized Systems",
+        "Natural Language Processing (NLP)",
+        "Intelligent Systems & Automation"
+      ],
+      "track": "E: QA & Security",
+      "level": 5,
+      "score": 11,
+      "score_max": 13,
+      "score_pct": 85
+    },
+    {
+      "name": "Yash Maheshwari",
+      "github": "yashm0910",
+      "skills": [
+        "Python",
+        "FastAPI",
+        "RAG",
+        "LLMs",
+        "Langchain",
+        "LangGraph",
+        "Machine Learning",
+        "NLP",
+        "SQL",
+        "Streamlit"
+      ],
+      "interests": [
+        "AI systems",
+        "agent workflows",
+        "retrieval-augmented generation",
+        "backend engineering",
+        "system reliability",
+        "evaluation and feedback loops"
+      ],
+      "track": "A: Agent Builders",
+      "level": 5,
+      "score": 11,
+      "score_max": 13,
+      "score_pct": 85
+    },
+    {
+      "name": "Yashika Verma",
+      "github": "yayyyyshi",
+      "skills": [
+        "python",
+        "pytorch",
+        "react"
+      ],
+      "interests": [
+        "agents",
+        "NLP",
+        "3D",
+        "security"
+      ],
+      "track": "A: Agent Builders",
+      "level": 5,
+      "score": 11,
+      "score_max": 13,
+      "score_pct": 85
+    },
+    {
+      "name": "Vansh Singhal",
+      "github": "vansh09-singhal",
+      "skills": [
+        "Python",
+        "C++",
+        "SQL",
+        "LangChain",
+        "LLMs",
+        "Machine Learning",
+        "NLP",
+        "Streamlit",
+        "Data Cleaning",
+        "Data Preprocessing"
+      ],
+      "interests": [
+        "agent workflows",
+        "retrieval-augmented generation",
+        "data analytics",
+        "system scalability",
+        "evaluation and feedback loops",
+        "prompt engineering"
+      ],
+      "track": "A: Agent Builders, B: Content & Research",
+      "level": 5,
+      "score": 10,
+      "score_max": 13,
+      "score_pct": 77
+    },
+    {
+      "name": "Abhishek Sharma",
+      "github": "Abhishek2006-Sharma",
+      "skills": [
+        "Python",
+        "Streamlit",
+        "Plotly",
+        "Neo4j"
+      ],
+      "interests": [
+        "AI agents",
+        "automation",
+        "data dashboards"
+      ],
+      "track": "A: Agent Builder",
+      "level": 5,
+      "score": 9,
+      "score_max": 13,
+      "score_pct": 69
+    },
+    {
+      "name": "Srishti Gusain",
+      "github": "srishtigusainn",
+      "skills": [
+        "python",
+        "pytorch",
+        "react",
+        "node.js",
+        "numpy",
+        "MySQL",
+        "mongodb"
+      ],
+      "interests": [
+        "Sustainable AI",
+        "NLP",
+        "Machine Learning",
+        "DeepNeural Networks",
+        "LLM"
+      ],
+      "track": "B: Content & Research",
+      "level": 5,
+      "score": 9,
+      "score_max": 13,
+      "score_pct": 69
+    },
+    {
+      "name": "Anupaul Saikia",
+      "github": "Saikia05",
+      "skills": [
+        "python",
+        "SQL",
+        "C/C++",
+        "javascript",
+        "blender",
+        "fusion 360",
+        "inventor"
+      ],
+      "interests": [
+        "agents",
+        "3D",
+        "large-scale machines",
+        "manufacturing",
+        "generative design",
+        "robotics",
+        "agrotechnology"
+      ],
+      "track": "D: 3D & Visualization",
+      "level": 5,
+      "score": 8,
+      "score_max": 13,
+      "score_pct": 62
+    },
+    {
+      "name": "Daksh Garg",
+      "github": "thedgarg31",
+      "skills": [
+        "python",
+        "machine learning",
+        "data science",
+        "react",
+        "node.js",
+        "mongodb",
+        "c++",
+        "java",
+        "unity",
+        "ar/vr"
+      ],
+      "interests": [
+        "AI agents",
+        "NLP",
+        "AR/VR",
+        "mental health tech",
+        "smart systems",
+        "full stack development"
+      ],
+      "track": "A: Agent Builders / B: Content & Research / C: Design & UX / D: 3D & Visualization / E: QA & Security",
+      "level": 4,
+      "score": 13,
+      "score_max": 13,
+      "score_pct": 100
+    },
+    {
+      "name": "Sanskriti",
+      "github": "smiling-sanskriti",
+      "skills": [
+        "python",
+        "ML",
+        "SQL",
+        "GitHub",
+        "Streamlit",
+        "Flask",
+        "Numpy",
+        "Pandas"
+      ],
+      "interests": [
+        "AI agents",
+        "NLP",
+        "Data Science ",
+        "data analystics",
+        "problem solving",
+        "case studies",
+        "course modules",
+        "competitive analysis",
+        "grant writing"
+      ],
+      "track": "Content & Research",
+      "level": 4,
+      "score": 13,
+      "score_max": 13,
+      "score_pct": 100
+    },
+    {
+      "name": "Aditi Mehta",
+      "github": "Dynamic-ctrl",
+      "skills": [
+        "python",
+        "pytorch",
+        "flask",
+        "tensorflow",
+        "postgresql",
+        "react",
+        "streamlit",
+        "Java",
+        "Git"
+      ],
+      "interests": [
+        "ai-agents",
+        "machine learning",
+        "deep learning",
+        "backend-development",
+        "full-stack development",
+        "tech-for-social-impact",
+        "ai-safety"
+      ],
+      "track": "A: Agent Builders",
+      "level": 3,
+      "score": 12,
+      "score_max": 13,
+      "score_pct": 92
     },
     {
       "name": "Ankit Kumar Singh",
@@ -484,78 +760,6 @@
         "Soccer",
         "Fishing",
         "Skiing"
-      ],
-      "track": "E: QA & Security",
-      "level": 3,
-      "score": 11,
-      "score_max": 13,
-      "score_pct": 85
-    },
-    {
-      "name": "Kailash Narayana Prasad",
-      "github": "KailashNp",
-      "skills": [
-        "Python",
-        "Java",
-        "SQL",
-        "Cybersecurity (Network Security, Web Security, OWASP Top 10, Vulnerability Assessment, Penetration Testing basics)",
-        "Cryptography (Encryption/Decryption, Hashing, Digital Signatures, Public Key Infrastructure)",
-        "Blockchain (Decentralization, Consensus Mechanisms, Smart Contracts basics)",
-        "Secure Data Storage",
-        "HTML/CSS",
-        "C++",
-        "Android Development (Kotlin, Jetpack Compose)",
-        "Git & GitHub",
-        "Problem Solving",
-        "Analytical Thinking",
-        "Technical Troubleshooting",
-        "Team Collaboration"
-      ],
-      "interests": [
-        "AI Agents & Autonomous Systems",
-        "Agent Security & Adversarial Attacks",
-        "Cybersecurity & Ethical Hacking",
-        "Network & Web Security",
-        "Cryptography & Secure Communication",
-        "Blockchain & Decentralized Systems",
-        "Natural Language Processing (NLP)",
-        "Intelligent Systems & Automation"
-      ],
-      "track": "E: QA & Security",
-      "level": 3,
-      "score": 11,
-      "score_max": 13,
-      "score_pct": 85
-    },
-    {
-      "name": "Kailash Narayana Prasad",
-      "github": "KailashNp",
-      "skills": [
-        "C++",
-        "Python",
-        "Java",
-        "SQL",
-        "Cybersecurity (Network Security, Web Security, OWASP Top 10, Vulnerability Assessment, Penetration Testing basics)",
-        "Cryptography (Encryption/Decryption, Hashing, Digital Signatures, Public Key Infrastructure)",
-        "Blockchain (Decentralization, Consensus Mechanisms, Smart Contracts basics)",
-        "Secure Data Storage",
-        "HTML/CSS",
-        "Android Development (Kotlin, Jetpack Compose)",
-        "Git & GitHub",
-        "Problem Solving",
-        "Analytical Thinking",
-        "Technical Troubleshooting",
-        "Team Collaboration"
-      ],
-      "interests": [
-        "AI Agents & Autonomous Systems",
-        "Agent Security & Adversarial Attacks",
-        "Cybersecurity & Ethical Hacking",
-        "Network & Web Security",
-        "Cryptography & Secure Communication",
-        "Blockchain & Decentralized Systems",
-        "Natural Language Processing (NLP)",
-        "Intelligent Systems & Automation"
       ],
       "track": "E: QA & Security",
       "level": 3,
@@ -668,55 +872,6 @@
       "score_pct": 85
     },
     {
-      "name": "Yash Maheshwari",
-      "github": "yashm0910",
-      "skills": [
-        "Python",
-        "FastAPI",
-        "RAG",
-        "LLMs",
-        "Langchain",
-        "LangGraph",
-        "Machine Learning",
-        "NLP",
-        "SQL",
-        "Streamlit"
-      ],
-      "interests": [
-        "AI systems",
-        "agent workflows",
-        "retrieval-augmented generation",
-        "backend engineering",
-        "system reliability",
-        "evaluation and feedback loops"
-      ],
-      "track": "A: Agent Builders",
-      "level": 3,
-      "score": 11,
-      "score_max": 13,
-      "score_pct": 85
-    },
-    {
-      "name": "Yashika Verma",
-      "github": "yayyyyshi",
-      "skills": [
-        "python",
-        "pytorch",
-        "react"
-      ],
-      "interests": [
-        "agents",
-        "NLP",
-        "3D",
-        "security"
-      ],
-      "track": "A: Agent Builders",
-      "level": 3,
-      "score": 11,
-      "score_max": 13,
-      "score_pct": 85
-    },
-    {
       "name": "Adil Islam",
       "github": "Adilislam0",
       "skills": [
@@ -725,46 +880,21 @@
         "RAG",
         "FAISS",
         "LangChain",
-        "NLP"
+        "NLP",
+        "streamlit",
+        "gradio",
+        "neo4j"
       ],
       "interests": [
         "agents",
         "NLP",
         "RAG",
         "evaluation",
-        "LLMs"
+        "LLMs",
+        "knowledge graphs",
+        "AI for social good"
       ],
       "track": "A: Agent Builders ",
-      "level": 3,
-      "score": 10,
-      "score_max": 13,
-      "score_pct": 77
-    },
-    {
-      "name": "Devika Hooda",
-      "github": "devikahooda775",
-      "skills": [
-        "html",
-        "css",
-        "javascript",
-        "react",
-        "nodejs",
-        "express",
-        "python",
-        "flask",
-        "mongodb",
-        "rest apis",
-        "api integration",
-        "ai-based recommendation systems",
-        "basic nlp",
-        "sentiment analysis"
-      ],
-      "interests": [
-        "AI agents",
-        "web development",
-        "health tech"
-      ],
-      "track": "",
       "level": 3,
       "score": 10,
       "score_max": 13,
@@ -820,28 +950,6 @@
       "score_pct": 77
     },
     {
-      "name": "Naman Anand",
-      "github": "Naman-Playz",
-      "skills": [
-        "Python",
-        "Flask",
-        "Cybersecurity",
-        "Network Scanning",
-        "C++"
-      ],
-      "interests": [
-        "Intrusion Detection Systems",
-        "AI/ML",
-        "Digital Twins",
-        "Ethical Hacking"
-      ],
-      "track": "",
-      "level": 3,
-      "score": 10,
-      "score_max": 13,
-      "score_pct": 77
-    },
-    {
       "name": "Sonal Yadav",
       "github": "sonalydav789",
       "skills": [
@@ -865,56 +973,6 @@
       "score": 10,
       "score_max": 13,
       "score_pct": 77
-    },
-    {
-      "name": "Vansh Singhal",
-      "github": "vansh09-singhal",
-      "skills": [
-        "Python",
-        "C++",
-        "SQL",
-        "LangChain",
-        "LLMs",
-        "Machine Learning",
-        "NLP",
-        "Streamlit",
-        "Data Cleaning",
-        "Data Preprocessing"
-      ],
-      "interests": [
-        "agent workflows",
-        "retrieval-augmented generation",
-        "data analytics",
-        "system scalability",
-        "evaluation and feedback loops",
-        "prompt engineering"
-      ],
-      "track": "A: Agent Builders, B: Content & Research",
-      "level": 3,
-      "score": 10,
-      "score_max": 13,
-      "score_pct": 77
-    },
-    {
-      "name": "Abhishek Sharma",
-      "github": "Abhishek2006-Sharma",
-      "skills": [
-        "Git",
-        "CLI",
-        "LLM basics",
-        "Ollama",
-        "LPI Sandbox"
-      ],
-      "interests": [
-        "AI agents",
-        "automation",
-        "tool-based systems"
-      ],
-      "track": "A: Agent Builder",
-      "level": 3,
-      "score": 9,
-      "score_max": 13,
-      "score_pct": 69
     },
     {
       "name": "Navneet Kumar",
@@ -964,31 +1022,6 @@
       "score_pct": 69
     },
     {
-      "name": "Srishti Gusain",
-      "github": "srishtigusainn",
-      "skills": [
-        "python",
-        "pytorch",
-        "react",
-        "node.js",
-        "numpy",
-        "MySQL",
-        "mongodb"
-      ],
-      "interests": [
-        "Sustainable AI",
-        "NLP",
-        "Machine Learning",
-        "DeepNeural Networks",
-        "LLM"
-      ],
-      "track": "B: Content & Research",
-      "level": 3,
-      "score": 9,
-      "score_max": 13,
-      "score_pct": 69
-    },
-    {
       "name": "Abhishek Verma",
       "github": "https://github.com/abhishekverma2323",
       "skills": [
@@ -1028,33 +1061,6 @@
         "automation"
       ],
       "track": "",
-      "level": 3,
-      "score": 8,
-      "score_max": 13,
-      "score_pct": 62
-    },
-    {
-      "name": "Anupaul Saikia",
-      "github": "Saikia05",
-      "skills": [
-        "python",
-        "SQL",
-        "C/C++",
-        "javascript",
-        "blender",
-        "fusion 360",
-        "inventor"
-      ],
-      "interests": [
-        "agents",
-        "3D",
-        "large-scale machines",
-        "manufacturing",
-        "generative design",
-        "robotics",
-        "agrotechnology"
-      ],
-      "track": "D: 3D & Visualization",
       "level": 3,
       "score": 8,
       "score_max": 13,
