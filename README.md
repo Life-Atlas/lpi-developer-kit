@@ -1,4 +1,4 @@
-# LPI Developer Kit
+# North Star
 
 **Build AI agents on the Life Programmable Interface.**
 
