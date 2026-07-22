@@ -82,7 +82,7 @@ footer{color:var(--mut);font-family:"Helvetica Neue",Arial,sans-serif;font-size:
  <div class="act"><span class="tag">2 · What's in the way</span></div>
  <div class="q" data-k="driver"><h3>Is there a date or event this must be ready for?</h3><div class="opts" data-single>
   <span class="opt">Yes — an evaluation / audit / funding decision</span><span class="opt">Yes — a launch or expansion</span><span class="opt">No hard date — but pressure is building</span><span class="opt idk">I don't know yet</span></div></div>
- <div class="q" data-k="pain"><h3>What hurts most right now?</h3><div class="opts" data-single>
+ <div class="q" data-k="pain"><h3>What hurts most right now? <span class="note">(pick all that apply)</span></h3><div class="opts">
   <span class="opt">Data in silos — no shared picture</span><span class="opt">Decisions rely on being physically there</span><span class="opt">Hard to show value to funders/board</span><span class="opt">Vendor lock-in worries</span><span class="opt">Projects stall between plan and build</span><span class="opt idk">I don't know yet</span></div></div>
  <div class="q" data-k="stalled"><h3>Have digital initiatives stalled here before?</h3><div class="opts" data-single>
   <span class="opt">Yes — big project, little to show</span><span class="opt">Some pilots, never scaled</span><span class="opt">No — this is our first real push</span><span class="opt idk">I don't know yet</span></div></div>
@@ -167,7 +167,7 @@ function build(){
  const drv=a.driver[0]||'your goals';
  document.getElementById('rtitle').textContent= who? `The journey for ${who.split(',')[1]?.trim()||who}` : 'Your journey to a living digital twin';
  document.getElementById('rsub').textContent=`Built from your answers, the same way we build client proposals — grounded, phased, and owned by you.`;
- const painTxt=a.pain[0]&&!a.pain[0].includes("don't")?`Your biggest friction — “${a.pain[0].toLowerCase()}” — is exactly what a shared reality removes first. `:'';
+ const pains=a.pain.filter(x=>!x.includes("don't"));const painTxt=pains.length?`Your biggest frictions — ${pains.map(p=>`“${p.toLowerCase()}”`).join(', ')} — are exactly what a shared reality removes first. `:'';
  const delayTxt=a.delay[0]&&a.delay[0].startsWith('We')?`And the cost of waiting is real: ${a.delay[0].toLowerCase()}. `:'';
  const drvTxt=drv.startsWith('Yes — an evaluation')?'With an evaluation or funding decision ahead, the risk is not technical — it is arriving with a plan instead of a working, used facility. We reverse-engineer the journey from that date.':drv.startsWith('Yes')?'With a launch ahead, value must ship continuously — not land in a big bang at the end.':'Even without a hard date, every month without a shared reality is a month the evidence isn’t building.';
  document.getElementById('diagnosis').innerHTML=`<b>Where you stand.</b> ${painTxt}${delayTxt}${drvTxt}`;
