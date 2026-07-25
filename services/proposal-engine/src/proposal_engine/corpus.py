@@ -24,10 +24,26 @@ _MIN_QUOTE_WORDS = 3
 
 _WS = re.compile(r"\s+")
 
+# Fold typographic variants an LLM introduces when it retypes a client quote,
+# so a real, grounded quote is not falsely rejected over a curly apostrophe or
+# an em-dash the transcript happened to render differently. Pure invention is
+# unaffected — invented text appears in no source regardless of punctuation.
+_PUNCT_FOLD = str.maketrans(
+    {
+        "‘": "'", "’": "'", "‛": "'",  # ‘ ’ ‛ -> '
+        "“": '"', "”": '"', "„": '"',  # “ ” „ -> "
+        "–": "-", "—": "-", "―": "-",  # – — ― -> -
+        "…": "...",                                # … -> ...
+        " ": " ",                                  # nbsp -> space
+    }
+)
+
 
 def _normalize(text: str) -> str:
-    """Collapse whitespace runs to single spaces and strip. Case preserved."""
-    return _WS.sub(" ", text).strip()
+    """Canonicalize for grounding comparison: fold typographic punctuation,
+    collapse whitespace, casefold. Widens what counts as a verbatim match to
+    survive LLM re-typing; it does NOT let invented claims through."""
+    return _WS.sub(" ", text.translate(_PUNCT_FOLD)).strip().casefold()
 
 
 @dataclass(frozen=True)

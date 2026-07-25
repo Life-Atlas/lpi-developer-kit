@@ -30,6 +30,18 @@ splicing across a clause — still grounds. This limitation is pinned in
 remain the backstop for *misquotation*. What the contract kills cold is *pure
 invention* (a claim with no verbatim basis at all — the dominant LLM failure).
 
+**Matching is deliberately forgiving on form, strict on substance.** Grounding
+compares after folding typographic punctuation (curly quotes, em/en dashes,
+ellipsis, nbsp), collapsing whitespace, and casefolding — so a real quote an LLM
+retyped with straight ASCII punctuation or a capitalized sentence-start is not
+falsely rejected. It does **not** loosen what must exist: invented text appears
+in no source under any normalization.
+
+**Still unmeasured (honest gap):** the real false-reject rate against actual
+Fireflies transcripts + a real appendix has not been measured — only synthetic
+sources are unit-tested. That measurement is the fast-follow before this gate is
+wired into the headless flow.
+
 ## Run
 
 ```bash
